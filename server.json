@@ -3,21 +3,21 @@
   "name": "io.github.LAHutchins91/papers",
   "title": "Papers by Ouroboros Apps",
   "description": "Research paper search with real citations and reference formatting for AI assistants",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "repository": {
     "url": "https://github.com/LAHutchins91/papers-mcp",
     "source": "github"
   },
   "icons": [
     {
-      "src": "https://papers-mcp.vercel.app/logo.jpg",
+      "src": "https://papers.ouroborosapps.com/logo.jpg",
       "mimeType": "image/jpeg"
     }
   ],
   "remotes": [
     {
       "type": "streamable-http",
-      "url": "https://papers-mcp.vercel.app/mcp"
+      "url": "https://papers.ouroborosapps.com/mcp"
     }
   ],
   "websiteUrl": "https://ouroborosapps.com/docs/papers"
