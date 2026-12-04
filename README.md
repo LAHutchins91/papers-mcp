@@ -8,10 +8,10 @@ The assistant can search OpenAlex, Semantic Scholar, PubMed, Crossref, and arXiv
 
 ## Hosted server
 
-- MCP server URL: `https://papers-mcp.vercel.app/mcp` (live, Streamable HTTP, OAuth sign-in)
-- Health: https://papers-mcp.vercel.app/health
-- Protected-resource metadata: https://papers-mcp.vercel.app/.well-known/oauth-protected-resource
-- Connect guide: https://papers-mcp.vercel.app/connect
+- MCP server URL: `https://papers.ouroborosapps.com/mcp` (live, Streamable HTTP, OAuth sign-in)
+- Health: https://papers.ouroborosapps.com/health
+- Protected-resource metadata: https://papers.ouroborosapps.com/.well-known/oauth-protected-resource
+- Connect guide: https://papers.ouroborosapps.com/connect
 - Docs: https://ouroborosapps.com/docs/papers
 - Registry name: `io.github.LAHutchins91/papers` (`server.json` points `remotes[0].url` at the hosted URL above)
 
@@ -27,7 +27,7 @@ Cursor, in `~/.cursor/mcp.json` or a project `.cursor/mcp.json`:
 {
   "mcpServers": {
     "papers": {
-      "url": "https://papers-mcp.vercel.app/mcp"
+      "url": "https://papers.ouroborosapps.com/mcp"
     }
   }
 }
@@ -36,7 +36,7 @@ Cursor, in `~/.cursor/mcp.json` or a project `.cursor/mcp.json`:
 Claude Code:
 
 ```bash
-claude mcp add --transport http papers https://papers-mcp.vercel.app/mcp
+claude mcp add --transport http papers https://papers.ouroborosapps.com/mcp
 ```
 
 Other clients: add the same URL and choose OAuth. The consent screen names the assistant and the `papers` scope. Tool discovery (`initialize`, `tools/list`, `ping`) does not require a token. Calling a tool does.
@@ -58,7 +58,7 @@ Titles are kept as the source wrote them. Author names are split from display na
 
 **Confirmations.** Because nothing is written or deleted, no tool asks for a confirmation step. The only confirmations are the OAuth consent screen when you connect and Stripe Checkout when you start a trial.
 
-**Storage, retention, and privacy.** Papers does not keep a log or history of queries. A search or identifier goes to the scholarly source that answers it and is not retained after the response. Papers stores a random account id (cookie 90 days, access token 1 hour, refresh token 30 days), single-use authorization code ids until they expire (5 minutes), and, after you start a trial, a subscription snapshot (account id, Stripe customer id, subscription id, status, period end, plan interval). Rate-limit counters are held in memory for about one to ten minutes. Connecting does not ask for your name or email. Export or deletion requests go to ouroborosplugins@gmail.com. Full policy: https://papers-mcp.vercel.app/privacy
+**Storage, retention, and privacy.** Papers does not keep a log or history of queries. A search or identifier goes to the scholarly source that answers it and is not retained after the response. Papers stores a random account id (cookie 90 days, access token 1 hour, refresh token 30 days), single-use authorization code ids until they expire (5 minutes), and, after you start a trial, a subscription snapshot (account id, Stripe customer id, subscription id, status, period end, plan interval). Rate-limit counters are held in memory for about one to ten minutes. Connecting does not ask for your name or email. Export or deletion requests go to ouroborosplugins@gmail.com. Full policy: https://papers.ouroborosapps.com/privacy
 
 **Free limits.** Tool discovery (`initialize`, `tools/list`, `ping`) is open. Tool calls need a 14-day trial started through Stripe Checkout, then a Pro subscription. Stripe shows the amount; this repository does not list one. Each client IP is limited to 300 MCP requests per minute. The upstream APIs also apply their own rate limits (see Rate limits below).
 
